@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NetPlus</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        document.addEventListener('contextmenu', event => event.preventDefault());
+        document.addEventListener('keydown', event => {
+            if (event.ctrlKey && (
+                event.key === 'u' || 
+                event.key === 's' ||
+                event.key === 'i' ||
+                event.key === 'c' ||
+                event.key === 'j'
+            )) {
+                event.preventDefault();
+            }
+            if (event.key === 'F12') {
+                event.preventDefault();
+            }
+        });
+    </script>
+    <!-- Add this right after your existing stylesheets -->
+    <style>
+        .welcome-popup {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-100%, -50%) scale(0.7);
+            background: rgba(26, 26, 26, 0.95);
+            padding: 2rem;
+            border-radius: 20px;
+            text-align: center;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 51, 51, 0.2);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .welcome-popup.active {
+            transform: translate(-50%, -50%) scale(1);
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .popup-logo {
+            width: 120px;
+            height: 120px;
+            margin-bottom: 1.5rem;
+            animation: popupLogoFloat 3s ease-in-out infinite;
+        }
+
+        .telegram-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: #0088cc;
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 30px;
+            text-decoration: none;
+            margin: 1.5rem 0;
+            transition: all 0.3s ease;
+        }
+
+        .telegram-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 136, 204, 0.3);
+        }
+
+        .telegram-icon {
+            width: 24px;
+            height: 24px;
+        }
+
+        .contact-dev {
+            color: var(--text-gray);
+            text-decoration: none;
+            font-size: 0.9rem;
+            margin-top: 1rem;
+            display: inline-block;
+            transition: color 0.3s ease;
+        }
+
+        .contact-dev:hover {
+            color: var(--accent-red);
+        }
+
+        .close-popup {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: none;
+            border: none;
+            color: var(--text-gray);
+            cursor: pointer;
+            font-size: 1.5rem;
+            transition: color 0.3s ease;
+        }
+
+        .close-popup:hover {
+            color: var(--accent-red);
+        }
+
+        @keyframes popupLogoFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+    </style>
+</head>
+<body>
+    <div class="animated-background">
+        <div class="particles"></div>
+    </div>
+    <header>
+        <nav>
+            <div class="logo">
+                <img src="img/logo.png" alt="Digital Store Logo" class="logo-img">
+                <span></span>
+            </div>
+            <button class="mobile-menu-toggle">
+                <i class="fas fa-bars"></i>
+            </button>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#products">Products</a></li>
+                <li><a href="dis.html">How to use</a></li>
+                <li><a href="download.html">Download</a></li>
+                <li><a href="social.html">Join</a></li>
+                <li><a href="developer.html">Developer</a></li>
+                <li><a href="#contact">Contact</a></li>
+
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section id="home" class="hero">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1 class="typing-effect">NetPlus Connections</h1>
+                    <p class="hero-subtitle">Join us to speed up your slow connection. We have the right plans for you, choose and enjoy a new experience.</p>
+                    <div class="hero-features">
+                        <span><i class="fas fa-check-circle"></i> High speed server</span>
+                        <span><i class="fas fa-check-circle"></i> No reconnecting</span>
+                        <span><i class="fas fa-check-circle"></i> Premium support</span>
+                    </div>
+                    <div class="hero-cta">
+                       <a href="dis.html"> <button class="primary-btn">Get started free</button></a>
+                        <div class="rating">
+                            <div class="stars">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <span>5-STAR RATING</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="hero-image">
+                   
+                    
+                    <!-- Floating card remains the same -->
+                    
+                        
+                       
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="products" class="products">
+            <h2>Our Products</h2>
+            <div class="product-grid">
+                <div class="product-card">
+                    <div class="product-header">
+                        <img src="img/dialog.png" alt="Product 1">
+                        <h3>Dialog</h3>
+                        <div class="data-options">
+                            <label><input type="radio" name="dialog-data" value="350" checked> 100 GB</label>
+
+                        </div>
+                        <p class="price">Rs. <span class="price-amount">350</span>.00</p>
+                    </div>
+                    <div class="product-features">
+                        <ul>
+                            <li><i class="fas fa-check"></i> youtube 4K support </li>
+                            <li><i class="fas fa-check"></i> good ping for gaming</li>
+                            <li><i class="fas fa-check"></i> whatsapp call working</li>
+                            <li><i class="fas fa-check"></i> high speed downloading</li>
+                            <li><i class="fas fa-check"></i> high speed Uploading</li>
+                            <li><i class="fas fa-check"></i> Hd quality zoom class </li>
+                        </ul>
+                    </div>
+                    <a href="form.html?plan=Dialog%20(zoom)"><button class="get-started">Get Started</button></a>
+                </div>
+
+                <!-- Repeat similar structure for other cards -->
+                <div class="product-card">
+                    <div class="product-header">
+                        <img src="img/slt.png" alt="Product 2">
+                        <h3>Mobitel Zoom</h3>
+                        <div class="data-options">
+                            <label><input type="radio" name="hutch-data" value="350" checked> 100 GB</label>
+
+                        </div>
+                        <p class="price">Rs. <span class="price-amount">350</span>.00</p>
+                    </div>
+                    <div class="product-features">
+                        <ul>
+                            <li><i class="fas fa-check"></i> youtube 4K support </li>
+                            <li><i class="fas fa-check"></i> good ping for gaming</li>
+                            <li><i class="fas fa-check"></i> whatsapp call working</li>
+                            <li><i class="fas fa-check"></i> high speed downloading</li>
+                            <li><i class="fas fa-check"></i> high speed Uploading</li>
+                            <li><i class="fas fa-check"></i> Hd quality zoom class </li>
+                        </ul>
+                    </div>
+                    <a href="form.html"><button class="get-started">Get Started</button></a>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-header">
+                        <img src="img/hutch.png" alt="Product 2">
+                        <h3>Hutch Zoom & Geming</h3>
+                        <div class="data-options">
+                            <label><input type="radio" name="mobitel-data" value="350" checked> 100 GB</label>
+
+                        </div>
+                        <p class="price">Rs. <span class="price-amount">350</span>.00</p>
+                    </div>
+                    <div class="product-features">
+                        <ul>
+                            <li><i class="fas fa-check"></i> youtube 4K support </li>
+                            <li><i class="fas fa-check"></i> good ping for gaming</li>
+                            <li><i class="fas fa-check"></i> whatsapp call working</li>
+                            <li><i class="fas fa-check"></i> high speed downloading</li>
+                            <li><i class="fas fa-check"></i> high speed Uploading</li>
+                            <li><i class="fas fa-check"></i> Hd quality zoom class </li>
+                        </ul>
+                    </div>
+                    <a href="form.html"><button class="get-started">Get Started</button></a>
+                </div>
+
+                
+
+                <div class="product-card">
+                    <div class="product-header">
+                        <img src="img/airtel.png" alt="Product 2">
+                        <h3>Airtel Zoom</h3>
+                        <div class="data-options">
+                            <label><input type="radio" name="mobitel-data" value="350" checked> 100 GB</label>
+
+                        </div>
+                        <p class="price">Rs. <span class="price-amount">350</span>.00</p>
+                    </div>
+                    <div class="product-features">
+                        <ul>
+                            <li><i class="fas fa-check"></i> youtube 4K support </li>
+                            <li><i class="fas fa-check"></i> good ping for gaming</li>
+                            <li><i class="fas fa-check"></i> whatsapp call working</li>
+                            <li><i class="fas fa-check"></i> high speed downloading</li>
+                            <li><i class="fas fa-check"></i> high speed Uploading</li>
+                            <li><i class="fas fa-check"></i> Hd quality zoom class </li>
+                        </ul>
+                    </div>
+                    <a href="form.html"><button class="get-started">Get Started</button></a>
+                </div>
+
+
+
+            </div>
+        </section>
+
+        <!-- Update the style section -->
+        <style>
+            .data-options {
+                display: flex;
+                flex-direction: column;
+                gap: 8px;
+                margin: 20px 0;
+                background: rgba(26, 26, 26, 0.95);
+                padding: 15px;
+                border-radius: 10px;
+            }
+            
+            .data-options label {
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                cursor: pointer;
+                font-size: 0.95rem;
+                padding: 12px 15px;
+                border-radius: 6px;
+                transition: all 0.3s ease;
+                background: rgba(44, 44, 44, 0.95);
+                color: #ffffff;
+                border: 1px solid rgba(255, 51, 51, 0.1);
+            }
+            
+            .data-options label:hover {
+                background: rgba(55, 55, 55, 0.95);
+                transform: translateX(5px);
+                border-color: rgba(255, 51, 51, 0.3);
+            }
+            
+            .data-options input[type="radio"] {
+                appearance: none;
+                -webkit-appearance: none;
+                width: 18px;
+                height: 18px;
+                border: 2px solid #ff3333;
+                border-radius: 50%;
+                outline: none;
+                cursor: pointer;
+                position: relative;
+                transition: all 0.2s ease;
+            }
+            
+            .data-options input[type="radio"]:checked {
+                background-color: #ff3333;
+                border-color: #ff3333;
+            }
+            
+            .data-options input[type="radio"]:checked::after {
+                content: '';
+                position: absolute;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+                width: 6px;
+                height: 6px;
+                background: white;
+                border-radius: 50%;
+            }
+            
+            .price {
+                font-size: 1.8rem;
+                font-weight: bold;
+                color: #ffffff;
+                margin: 20px 0;
+                text-align: center;
+                transition: all 0.3s ease;
+            }
+            
+            .price-amount {
+                color: #ff3333;
+            }
+        </style>
+
+        <!-- Add this script before the closing body tag -->
+        <script>
+            document.querySelectorAll('.data-options input[type="radio"]').forEach(radio => {
+                radio.addEventListener('change', function() {
+                    const priceElement = this.closest('.product-header').querySelector('.price-amount');
+                    priceElement.textContent = this.value;
+                });
+            });
+        </script>
+
+        <section id="tutorials" class="tutorials">
+            <h2>How to Use</h2>
+            <div class="tutorial-grid">
+                <!-- First tutorial card -->
+                <a href="dis.html" class="tutorial-link">
+                    <div class="tutorial-card">
+                        <div class="tutorial-icon">
+                            <i class="fas fa-play-circle"></i>
+                        </div>
+                        <h3>Getting Started</h3>
+                        <p>Learn the basics of using our products</p>
+                    </div>
+                </a>
+                
+                <!-- Second tutorial card -->
+                <a href="dis.html" class="tutorial-link">
+                    <div class="tutorial-card">
+                        <div class="tutorial-icon">
+                            <i class="fas fa-book"></i>
+                        </div>
+                        <h3>Advanced Guide</h3>
+                        <p>Master advanced features and techniques</p>
+                    </div>
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>About Us</h4>
+                <p>Join us to speed up your slow connection. We have the right plans for you, choose and enjoy a new experience.</p>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-linkedin"></i></a>
+                    <a href="#"><i class="fab fa-github"></i></a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#products">Products</a></li>
+                    <li><a href="#tutorials">Tutorials</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                    
+
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Contact Info</h4>
+                <ul class="contact-info">
+                    <li><i class="fas fa-map-marker-alt"></i> SriLanka,Colombo</li>
+                    <li><i class="fas fa-phone"></i> 0760394120</li>
+                    <li><i class="fas fa-envelope"></i> netpluspvc@gmail.com</li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Newsletter</h4>
+                <p>Subscribe to our newsletter for updates and exclusive offers.</p>
+                <form class="newsletter-form">
+                    <input type="email" placeholder="Enter your email">
+                    <button type="submit">Subscribe</button>
+                </form>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 NetPlus Store. All rights reserved.</p>
+            
+        </div>
+    </footer>
+
+    <div class="welcome-popup">
+        <button class="close-popup"><i class="fas fa-times"></i></button>
+        <img src="img/net.png" alt="NetPlus Logo" class="popup-logo">
+        <h2>Welcome to NetPlus</h2>
+        <p>Join our Whatsapp community for exclusive updates and support!</p>
+        <a href="https://chat.whatsapp.com/DbPbFHUeeNxBYxKL3CDqJj?mode=ems_copy_t" class="telegram-btn" target="_blank">
+            <i class=""></i>
+            Join Whatsapp Group
+        </a>
+
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                document.querySelector('.welcome-popup').classList.add('active');
+            }, 1500);
+        });
+
+        document.querySelector('.close-popup').addEventListener('click', () => {
+            document.querySelector('.welcome-popup').classList.remove('active');
+        });
+    </script>
+</body>
+</html>
+
+<style>
+    .tutorial-link {
+        text-decoration: none;
+        color: inherit;
+    }
+    
+    .tutorial-link:hover .tutorial-card {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 20px rgba(255, 51, 51, 0.2);
+    }
+</style>
+
+    
